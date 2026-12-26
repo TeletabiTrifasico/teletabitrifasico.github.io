@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, user-scalable=no, initial-scale=1.0">
+<title>Quince</title>
+<style>
+html, body, #canvas { margin: 0; padding: 0; border: 0; }
+body { background: #211b1b; color: #f7ecd2; overflow: hidden; touch-action: none; }
+#canvas { display: block; }
+#canvas:focus { outline: none; }
+#status {
+	position: absolute; inset: 0;
+	display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 5vh;
+	background: repeating-conic-gradient(from 0deg at 50% 40%, #d43a29 0 10deg, #bf3022 10deg 20deg);
+	font: 700 16px/1.4 ui-monospace, Consolas, monospace; text-align: center;
+}
+#status img { width: min(62vw, 105vh, 840px); image-rendering: pixelated; }
+#bar { width: min(56vw, 520px); height: 22px; border: 4px solid #211b1b; background: #7d1f18; box-shadow: 0 6px 0 rgba(0, 0, 0, .3); }
+#fill { width: 0; height: 100%; background: #eeb035; }
+#text { min-height: 3em; padding: 0 1.5rem; text-shadow: 0 2px 0 rgba(0, 0, 0, .45); }
+</style>
+<link id="-gd-engine-icon" rel="icon" type="image/png" href="index.icon.png" />
+<link rel="apple-touch-icon" href="index.apple-touch-icon.png"/>
+
+</head>
+<body>
+<canvas id="canvas"></canvas>
+<div id="status">
+	<img src="logo.png" alt="Quince">
+	<div id="bar"><div id="fill"></div></div>
+	<div id="text" role="status"></div>
+</div>
+<noscript>JavaScript is required to play.</noscript>
+<script src="index.js"></script>
+<script>
+(function () {
+	const es = /^(es|ca|gl|eu)\b/i.test(navigator.language || '');
+	const T = es
+		? { load: 'Abriendo el bar…', start: 'Repartiendo cartas…', fail: 'No se ha podido abrir el juego.', missing: 'A tu navegador le falta algo que el juego necesita: ' }
+		: { load: 'Opening the bar…', start: 'Dealing the cards…', fail: 'The game could not start.', missing: 'Your browser is missing something the game needs: ' };
+	const config = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":14979016,"index.wasm":32012415},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
+	// Un poco más de margen de sonido: sin él, la música se entrecorta en equipos lentos.
+	config.args = (config.args || []).concat(['--audio-output-latency', '120']);
+	const status = document.getElementById('status');
+	const fill = document.getElementById('fill');
+	const text = document.getElementById('text');
+	const fail = function (why) {
+		console.error(why);
+		text.textContent = T.fail + ' ' + (why && why.message ? why.message : String(why || ''));
+	};
+	const missing = Engine.getMissingFeatures({ threads: false });
+	if (missing.length) {
+		fail(T.missing + missing.join(', '));
+		return;
+	}
+	// Godot compila al arrancar sus materiales 3D aunque el juego sea 2D, y en Windows eso
+	// deja la página parada casi 9 s. Aquí no se dibuja nada en 3D: se cambian por uno vacío.
+	// Si otra versión de Godot los llama de otro modo, no pasa nada: solo tardará más.
+	const proto = WebGL2RenderingContext.prototype;
+	const source = proto.shaderSource;
+	proto.shaderSource = function (shader, code) {
+		if (/#define BASE_PASS\b/.test(code) && this.getShaderParameter(shader, this.SHADER_TYPE) === this.FRAGMENT_SHADER) {
+			code = '#version 300 es\nprecision mediump float;\nlayout(location = 0) out vec4 color;\nvoid main() { color = vec4(0.0); }\n';
+		}
+		return source.call(this, shader, code);
+	};
+	text.textContent = T.load;
+	new Engine(config).startGame({
+		onProgress: function (now, total) {
+			if (total > 0) {
+				fill.style.width = Math.min(100, 100 * now / total) + '%';
+				if (now >= total) { text.textContent = T.start; }
+			}
+		},
+	}).then(function () {
+		status.remove();
+		// Dentro del marco del portfolio, el teclado tiene que llegar al juego y no mover la página.
+		const canvas = document.getElementById('canvas');
+		const focus = function () { canvas.focus({ preventScroll: true }); };
+		window.addEventListener('focus', focus);
+		window.addEventListener('pointerdown', focus);
+		focus();
+	}, fail);
+}());
+</script>
+</body>
+</html>
+

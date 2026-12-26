@@ -118,3 +118,35 @@
         });
     });
 })();
+
+/* ===== GAME PLAYER ===== */
+// The game is only downloaded when the visitor presses Play.
+(function initGamePlayer() {
+    const player = document.getElementById('gamePlayer');
+    const start  = document.getElementById('playerStart');
+    const full   = document.getElementById('playerFull');
+    if (!player || !start) return;
+
+    start.addEventListener('click', () => {
+        const frame = document.createElement('iframe');
+        frame.src   = player.dataset.src;
+        frame.title = player.dataset.title;
+        frame.allow = 'autoplay; fullscreen; gamepad';
+        frame.addEventListener('load', () => frame.contentWindow.focus());
+        player.replaceChildren(frame);
+        if (full && player.requestFullscreen) full.hidden = false;
+        const nav = document.getElementById('navbar');
+        const top = player.getBoundingClientRect().top + window.scrollY - (nav ? nav.offsetHeight : 0) - 12;
+        window.scrollTo({ top, behavior: 'smooth' });
+    });
+
+    if (full) {
+        full.addEventListener('click', () => {
+            // Whether or not the browser allows it, the keyboard goes back to the game.
+            player.requestFullscreen().catch(() => {}).then(() => {
+                const frame = player.querySelector('iframe');
+                if (frame) frame.contentWindow.focus();
+            });
+        });
+    }
+})();

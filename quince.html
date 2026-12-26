@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quince — Play in your browser — Hugo Jimenez Barrasa</title>
+    <meta name="description" content="Quince, a pixel art roguelike card game based on the Spanish classic Escoba. Play the three-night demo in your browser.">
+    <link rel="stylesheet" href="css/stylesheet.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="nav-logo">HJB</a>
+            <button class="nav-toggle" id="navToggle" aria-label="Toggle menu" aria-expanded="false">
+                <span></span><span></span><span></span>
+            </button>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="index.html">About Me</a></li>
+                <li><a href="game-development.html" class="active">Game Dev</a></li>
+                <li><a href="software-development.html">Software Dev</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- PAGE HERO -->
+    <section class="page-hero page-hero-slim">
+        <div class="container">
+            <span class="page-tag">Playable demo</span>
+            <h1 class="page-title">Quin<span>ce</span></h1>
+            <p class="page-sub">A roguelike card game based on Escoba, the Spanish classic: make 15, sweep the table and break the rules.</p>
+        </div>
+    </section>
+
+    <!-- PLAYER -->
+    <section class="player-section">
+        <div class="player-wrap">
+            <div class="game-player" id="gamePlayer" data-src="games/quince/index.html" data-title="Quince">
+                <img src="images/quince-cover.webp" alt="Quince title screen: a pixel art village fair with Spanish playing cards" width="1280" height="720">
+                <button class="player-start" id="playerStart" type="button">
+                    <span class="btn-primary"><i class="fas fa-play"></i> Play the demo</span>
+                    <small>About 25 MB &middot; best on a computer</small>
+                </button>
+            </div>
+            <div class="player-bar">
+                <p>Your progress is saved in this browser. Language and sound are in <strong>Options</strong>.</p>
+                <div class="player-actions">
+                    <button class="game-gh" id="playerFull" type="button" hidden><i class="fas fa-expand"></i> Full screen</button>
+                    <a class="game-gh" href="games/quince/index.html"><i class="fas fa-up-right-from-square"></i> Open on its own page</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ABOUT THE GAME -->
+    <section class="games-section">
+        <div class="container">
+
+            <article class="game-card reveal">
+                <div class="game-card-header">
+                    <div>
+                        <span class="project-num">How to play</span>
+                        <h2 class="project-name">Make 15</h2>
+                    </div>
+                    <div class="ue-badge"><img src="images/godot-logo.png" alt=""> Godot 4</div>
+                </div>
+                <div class="game-body">
+                    <ul>
+                        <li>Pick <strong>one card from your hand</strong> and any cards on the table that add up to 15, then press Capture. The Jack is worth 8, the Knight 9 and the King 10</li>
+                        <li>You can also drag a card onto another one to capture it, or onto an empty spot to leave it on the table</li>
+                        <li>Take every card on the table and you score an <strong>escoba</strong>, a clean sweep</li>
+                        <li>Beat the target score before you run out of plays, then spend your winnings at the bar on jokers that bend the rules</li>
+                    </ul>
+                    <p>It works with a mouse, a keyboard (arrows, Space and Enter) or a gamepad. The first run offers a short guided round.</p>
+                </div>
+            </article>
+
+            <div class="shot-grid reveal">
+                <img src="images/quince-round.webp" alt="A round of Quince: three cards selected that add up to 15" width="1280" height="720" loading="lazy">
+                <img src="images/quince-rivals.webp" alt="The three rivals of the night on the bar's chalkboard" width="1280" height="720" loading="lazy">
+                <img src="images/quince-shop.webp" alt="The bar, where you buy cards, packs and favours between rounds" width="1280" height="720" loading="lazy">
+            </div>
+
+            <article class="game-card reveal">
+                <div class="game-card-header">
+                    <div>
+                        <span class="project-num">About the project</span>
+                        <h2 class="project-name">Three nights at the village bar</h2>
+                    </div>
+                </div>
+                <div class="game-body">
+                    <p>Each night you face two regulars and a boss with a rule of their own. The demo covers the first three nights of the full game&rsquo;s eight.</p>
+                    <ul>
+                        <li>50 jokers, 21 bosses and 8 decks in the full game</li>
+                        <li>Original pixel art for every card, character and place</li>
+                        <li>Seeded runs, automatic saving and an album to complete</li>
+                        <li>Spanish and English, with text size, high contrast and reduced motion options</li>
+                    </ul>
+                    <p class="credits-line">Design: Hugo Jimenez Barrasa. Programming and pixel art made with Claude Code. Built with Godot Engine.
+                    Bar crowd sounds by <a href="https://opengameart.org/content/free-crowd-cheering-sounds" target="_blank" rel="noopener">Gregor Quendel</a> (<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>). Full list in the game&rsquo;s Credits.</p>
+                </div>
+            </article>
+
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 Hugo Jiménez Barrasa. All rights reserved.</p>
+            <div class="footer-links">
+                <a href="index.html">About</a>
+                <a href="game-development.html">Game Dev</a>
+                <a href="software-development.html">Software Dev</a>
+                <a href="https://github.com/TeletabiTrifasico" target="_blank" rel="noopener">GitHub</a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+</body>
+</html>
