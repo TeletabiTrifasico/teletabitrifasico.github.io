@@ -1,6 +1,7 @@
 /* =============================================================================
    PORTFOLIO — Hugo Jimenez Barrasa
-   Main JavaScript: Scroll Reveal, Navbar, Typing Effect, Hamburger Menu
+   Main JavaScript: Scroll Reveal, Navbar, Typing Effect, Hamburger Menu,
+   Game Player, Screenshot Gallery
 ============================================================================= */
 
 /* ===== SCROLL REVEAL ===== */
@@ -70,7 +71,7 @@
 /* ===== TYPING EFFECT ===== */
 (function initTyping() {
     const el = document.getElementById('typedText');
-    if (!el) return;
+    if (!el || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
     const words   = ['games', 'worlds', 'experiences', 'software', 'stories'];
     let wIdx      = 0;
@@ -114,7 +115,7 @@
             const target = document.querySelector(href);
             if (!target) return;
             e.preventDefault();
-            window.scrollTo({ top: target.offsetTop - 80, behavior: 'smooth' });
+            window.scrollTo({ top: target.offsetTop - 80 });
         });
     });
 })();
@@ -150,3 +151,70 @@
         });
     }
 })();
+
+/* ===== SCREENSHOT GALLERY ===== */
+// Each thumbnail links to its big image; here it opens on the page instead.
+(function initGallery() {
+    const shots = [...document.querySelectorAll('[data-gallery] a')];
+    if (!shots.length || !window.HTMLDialogElement) return;
+
+    const box = document.createElement('dialog');
+    box.className = 'lightbox';
+    box.setAttribute('aria-label', 'Screenshots');
+    box.innerHTML = `
+        <div class="lightbox-stage"><img alt=""></div>
+        <p class="lightbox-text" aria-live="polite"><b></b><span></span></p>
+        <button type="button" class="lightbox-prev" aria-label="Previous screenshot"><i class="fas fa-chevron-left"></i></button>
+        <button type="button" class="lightbox-next" aria-label="Next screenshot"><i class="fas fa-chevron-right"></i></button>
+        <button type="button" class="lightbox-close" aria-label="Close"><i class="fas fa-xmark"></i></button>`;
+    document.body.append(box);
+
+    const img     = box.querySelector('img');
+    const caption = box.querySelector('b');
+    const counter = box.querySelector('.lightbox-text span');
+    let current   = 0;
+    let startX    = null;
+
+    function show(i) {
+        current = (i + shots.length) % shots.length;
+        const thumb = shots[current].querySelector('img');
+        img.src             = shots[current].href;
+        img.alt             = thumb.alt;
+        caption.textContent = shots[current].textContent.trim();
+        counter.textContent = `${current + 1} / ${shots.length}`;
+        new Image().src     = shots[(current + 1) % shots.length].href; // have the next one ready
+    }
+
+    shots.forEach((a, i) => a.addEventListener('click', (e) => {
+        if (e.ctrlKey || e.metaKey || e.shiftKey) return; // open in a new tab as usual
+        e.preventDefault();
+        show(i);
+        box.showModal();
+        document.documentElement.style.overflow = 'hidden';
+    }));
+
+    box.addEventListener('close', () => {
+        document.documentElement.style.overflow = '';
+        shots[current].focus({ preventScroll: true });
+    });
+    box.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowRight') show(current + 1);
+        else if (e.key === 'ArrowLeft') show(current - 1);
+    });
+    box.querySelector('.lightbox-prev').addEventListener('click', () => show(current - 1));
+    box.querySelector('.lightbox-next').addEventListener('click', () => show(current + 1));
+    box.querySelector('.lightbox-close').addEventListener('click', () => box.close());
+    box.querySelector('.lightbox-stage').addEventListener('click', (e) => { if (e.target !== img) box.close(); });
+
+    // Swipe on touch screens
+    box.addEventListener('touchstart', (e) => { startX = e.touches.length === 1 ? e.touches[0].clientX : null; }, { passive: true });
+    box.addEventListener('touchend', (e) => {
+        if (startX === null) return;
+        const move = e.changedTouches[0].clientX - startX;
+        startX = null;
+        if (Math.abs(move) > 50) show(current + (move < 0 ? 1 : -1));
+    });
+})();
+
+/* ===== YEAR IN THE FOOTER ===== */
+document.querySelectorAll('[data-year]').forEach((el) => { el.textContent = new Date().getFullYear(); });
