@@ -377,6 +377,18 @@ img { max-width: 100%; height: auto; display: block; }
 .text-card p { color:var(--stone); font-size:1.02rem; line-height:1.85; margin-bottom:1.2rem; }
 .text-card p:last-child { margin-bottom:0; }
 
+/* ===== INTERNSHIP ===== */
+.journey-grid { display:grid; grid-template-columns:1fr 340px; gap:1.4rem; align-items:start; }
+.job-card {
+    background:var(--card); border:1px solid var(--border); border-radius:var(--r);
+    box-shadow:var(--shadow-s); padding:2.2rem 2rem;
+}
+.job-card h3 {
+    font-family:'Space Grotesk',sans-serif; font-size:1.4rem; font-weight:700;
+    letter-spacing:-.02em; margin-bottom:.7rem;
+}
+.job-card p { color:var(--stone); font-size:1rem; line-height:1.75; margin-bottom:1.2rem; }
+
 /* ===== SKILLS ===== */
 .skills-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:1.2rem; }
 .skill-card {
@@ -844,6 +856,8 @@ footer p { font-size:.82rem; color:rgba(246,237,227,.72); }
     .stat-sep{ display:none; }
     .about-grid{ grid-template-columns:1fr; }
     .about-grid{ gap:2.4rem; }
+    .journey-grid{ grid-template-columns:1fr; }
+    .text-card{ max-width:none; }
     .skills-grid{ grid-template-columns:repeat(2,1fr); }
     .contact-grid{ grid-template-columns:1fr; max-width:100%; }
 }
@@ -866,6 +880,7 @@ footer p { font-size:.82rem; color:rgba(246,237,227,.72); }
     .project-card,.game-card{ padding:1.7rem; }
     .feature-card{ grid-template-columns:1fr; gap:1.2rem; padding:1.1rem; }
     .feature-text{ padding:.2rem .4rem .6rem; }
+    .reveal-l:not(.visible),.reveal-r:not(.visible){ transform:translateY(24px); }
     .interests-grid{ grid-template-columns:1fr; }
     .shot-grid{ grid-template-columns:repeat(2,1fr); gap:1rem .8rem; }
     .shot span{ font-size:.78rem; }
