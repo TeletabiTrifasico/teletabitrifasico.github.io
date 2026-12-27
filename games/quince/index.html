@@ -39,7 +39,7 @@ body { background: #211b1b; color: #f7ecd2; overflow: hidden; touch-action: none
 	const T = es
 		? { load: 'Abriendo el bar…', start: 'Repartiendo cartas…', fail: 'No se ha podido abrir el juego.', missing: 'A tu navegador le falta algo que el juego necesita: ' }
 		: { load: 'Opening the bar…', start: 'Dealing the cards…', fail: 'The game could not start.', missing: 'Your browser is missing something the game needs: ' };
-	const config = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":15478808,"index.wasm":32012415},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
+	const config = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":15478696,"index.wasm":32012415},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
 	// Un poco más de margen de sonido: sin él, la música se entrecorta en equipos lentos.
 	config.args = (config.args || []).concat(['--audio-output-latency', '120']);
 	const status = document.getElementById('status');
