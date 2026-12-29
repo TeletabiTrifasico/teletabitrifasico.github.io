@@ -743,6 +743,17 @@ img { max-width: 100%; height: auto; display: block; }
 .player-actions { display:flex; gap:.6rem; flex-wrap:wrap; }
 .player-actions .game-gh { cursor:pointer; font-family:inherit; line-height:1.7; }
 .player-actions [hidden] { display:none; }
+.pitch-lead { max-width:46rem; margin-top:.7rem; color:var(--stone); font-size:1rem; line-height:1.75; }
+.pitch-stats { display:flex; flex-wrap:wrap; justify-content:space-between; gap:1.4rem 2rem; padding:1.5rem 0; margin-bottom:2rem; border-block:1px solid var(--border); }
+.pitch-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:1.1rem; }
+.pitch { background:var(--card); border:1px solid var(--border); border-radius:var(--r); padding:1.6rem 1.5rem; box-shadow:var(--shadow-s); }
+.pitch i { color:var(--rust); font-size:1.25rem; margin-bottom:.8rem; }
+.pitch h3 { font-family:'Space Grotesk',sans-serif; font-size:1.08rem; font-weight:700; line-height:1.3; letter-spacing:-.01em; color:var(--ink); margin-bottom:.5rem; }
+.pitch p { color:var(--stone); font-size:.92rem; line-height:1.7; }
+.versus { display:grid; grid-template-columns:1fr 1fr; gap:1.4rem 2.4rem; margin-bottom:1.2rem; }
+.versus h3 { font-family:'Space Grotesk',sans-serif; font-size:1.05rem; color:var(--rust); margin-bottom:.7rem; }
+.versus > div + div { border-left:1px solid var(--border); padding-left:2.4rem; }
+#play { scroll-margin-top:calc(var(--nav-h) + 1rem); }
 .shot-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:1.4rem 1.1rem; }
 .shot { display:block; border-radius:var(--r-sm); cursor:zoom-in; }
 .shot img {
@@ -882,6 +893,9 @@ footer p { font-size:.82rem; color:rgba(246,237,227,.72); }
     .feature-text{ padding:.2rem .4rem .6rem; }
     .reveal-l:not(.visible),.reveal-r:not(.visible){ transform:translateY(24px); }
     .interests-grid{ grid-template-columns:1fr; }
+    .pitch-grid{ grid-template-columns:repeat(2,1fr); }
+    .versus{ grid-template-columns:1fr; }
+    .versus > div + div{ border-left:0; border-top:1px solid var(--border); padding:1.3rem 0 0; }
     .shot-grid{ grid-template-columns:repeat(2,1fr); gap:1rem .8rem; }
     .shot span{ font-size:.78rem; }
     .shot:last-child:nth-child(odd){ grid-column:1 / -1; }
@@ -900,6 +914,8 @@ footer p { font-size:.82rem; color:rgba(246,237,227,.72); }
     .hero-actions{ flex-direction:column; align-items:center; }
     .hero-stats{ display:grid; grid-template-columns:1fr 1fr; gap:1.6rem 1rem; text-align:center; }
     .skills-grid{ grid-template-columns:1fr; }
+    .pitch-grid{ grid-template-columns:1fr; }
+    .pitch-stats{ display:grid; grid-template-columns:repeat(3,1fr); text-align:center; }
     .btn-primary,.btn-secondary{ width:100%; max-width:280px; justify-content:center; }
     .wip-grid{ grid-template-columns:1fr; }
     .project-card,.game-card{ padding:1.3rem; }

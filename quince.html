@@ -3,23 +3,23 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Quince — Play in your browser — Hugo Jimenez Barrasa</title>
-    <meta name="description" content="Quince, a pixel art roguelike card game based on the Spanish classic Escoba. Play the three-night demo in your browser.">
+    <title>Quince — The Spanish bar card game that breaks its own rules</title>
+    <meta name="description" content="Quince, a pixel art roguelike card game set in a Spanish village bar: more than 100 coasters that change the rules, 21 bosses who play dirty and one very smug black cat. Play the free demo in your browser.">
     <meta name="theme-color" content="#f6ede3">
     <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
     <link rel="apple-touch-icon" href="images/favicon-180.png">
     <link rel="canonical" href="https://teletabitrifasico.github.io/quince.html">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://teletabitrifasico.github.io/quince.html">
-    <meta property="og:title" content="Quince — Play it in your browser">
-    <meta property="og:description" content="Quince, a pixel art roguelike card game based on the Spanish classic Escoba. Play the three-night demo in your browser.">
+    <meta property="og:title" content="Quince — Make 15. Sweep the table. Break the rules.">
+    <meta property="og:description" content="Quince, a pixel art roguelike card game set in a Spanish village bar: more than 100 coasters that change the rules, 21 bosses who play dirty and one very smug black cat. Play the free demo in your browser.">
     <meta property="og:image" content="https://teletabitrifasico.github.io/images/share-quince.jpg">
     <meta property="og:image:alt" content="Quince title screen: a seaside terrace at night, with Spanish playing cards and a black cat reaching for a firefly">
     <meta name="twitter:card" content="summary_large_image">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700;800&amp;family=Inter:wght@300;400;500;600&amp;display=swap">
-    <link rel="stylesheet" href="css/stylesheet.css?v=20261228">
+    <link rel="stylesheet" href="css/stylesheet.css?v=20261229">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
 </head>
 <body>
@@ -42,14 +42,14 @@
     <!-- PAGE HERO -->
     <section class="page-hero page-hero-slim">
         <div class="container">
-            <span class="page-tag">Playable demo</span>
+            <span class="page-tag">Free demo &middot; No download</span>
             <h1 class="page-title">Quin<span>ce</span></h1>
-            <p class="page-sub">A roguelike card game based on Escoba, the Spanish classic: make 15, sweep the table and break the rules.</p>
+            <p class="page-sub">Make 15. Sweep the table. Break the rules. A roguelike card game set in a Spanish village bar, with <strong>more than 100 coasters that change how you play</strong>.</p>
         </div>
     </section>
 
     <!-- PLAYER -->
-    <section class="player-section">
+    <section class="player-section" id="play">
         <div class="player-wrap">
             <div class="game-player" id="gamePlayer" data-src="games/quince/index.html" data-title="Quince">
                 <img src="images/quince-cover.webp" alt="Quince title screen: a pixel art seaside terrace at night, with Spanish playing cards and a black cat reaching for a firefly" width="1280" height="720">
@@ -68,49 +68,112 @@
         </div>
     </section>
 
+    <!-- THE PITCH -->
+    <section class="games-section games-section-top">
+        <div class="container">
+            <div class="game-sec-head reveal">
+                <div class="game-sec-tag"><span class="dot"></span> The Game</div>
+                <h2 class="game-sec-title">Just One More Round</h2>
+                <p class="pitch-lead">Escoba is the card game Spanish grandparents play to win. You learn it in a minute: add up to 15 and take the cards. Quince hands you that game, a table at the village bar and a pile of coasters that let you cheat with style.</p>
+            </div>
+            <div class="pitch-stats reveal">
+                <div><span class="stat-num">100+</span><span class="stat-label">Coasters</span></div>
+                <div><span class="stat-num">21</span><span class="stat-label">Bosses</span></div>
+                <div><span class="stat-num">8</span><span class="stat-label">Decks</span></div>
+                <div><span class="stat-num">8</span><span class="stat-label">Challenges</span></div>
+                <div><span class="stat-num">75</span><span class="stat-label">Achievements</span></div>
+            </div>
+            <div class="pitch-grid">
+                <div class="pitch reveal">
+                    <i class="fas fa-layer-group" aria-hidden="true"></i>
+                    <h3>100+ coasters that change the rules</h3>
+                    <p>Your mum&rsquo;s Tupperware. A mortgage that hurts until it pays off. The last croquette, the one nobody dares to take. Put five on the table, make them work together and watch the numbers get silly.</p>
+                </div>
+                <div class="pitch reveal">
+                    <i class="fas fa-crown" aria-hidden="true"></i>
+                    <h3>21 bosses who play dirty</h3>
+                    <p>At midnight the boss sits down. The Glutton eats your cards, The Absent-Minded wants 14 instead of 15, and The County Champion changes the sum after every capture.</p>
+                </div>
+                <div class="pitch reveal">
+                    <i class="fas fa-fire" aria-hidden="true"></i>
+                    <h3>Chickpeas. On fire.</h3>
+                    <p>Every card you capture throws chickpeas into the bowl, and every multiplier makes them worth more. A good capture lights the bowl. A great one burns blue.</p>
+                </div>
+                <div class="pitch reveal">
+                    <i class="fas fa-comments" aria-hidden="true"></i>
+                    <h3>A bar full of big mouths</h3>
+                    <p>More than 700 lines of teasing, complaining and terrible advice from the barman, the regulars and the bosses. Everyone has something to say about your last move.</p>
+                </div>
+                <div class="pitch reveal">
+                    <i class="fas fa-dice" aria-hidden="true"></i>
+                    <h3>No two nights the same</h3>
+                    <p>Eight decks, eight challenges, trading cards, proverbs and superstitions. Lose at two in the morning, say &ldquo;just one more&rdquo;, and see where it takes you.</p>
+                </div>
+                <div class="pitch reveal">
+                    <i class="fas fa-users" aria-hidden="true"></i>
+                    <h3>Bring your friends. Rob them.</h3>
+                    <p>Coming in the full game: online tables for 2 to 4 players, all capturing from the same cards, with coasters you will only find there.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
     <!-- SCREENSHOTS -->
     <section class="games-section games-section-top">
         <div class="container">
             <div class="game-sec-head reveal">
                 <div class="game-sec-tag"><span class="dot"></span> Screenshots</div>
-                <h2 class="game-sec-title">Inside the Full Game</h2>
+                <h2 class="game-sec-title">What Goes On in This Bar</h2>
+                <p class="pitch-lead">All taken from the full game. Click any of them to see it big.</p>
             </div>
             <div class="shot-grid" data-gallery>
-                <a class="shot" href="images/quince/round.webp">
-                    <img src="images/quince/round-small.webp" alt="A round against The Glutton, a pig: three cards selected that add up to 15 and the Capture button lit" width="640" height="360" loading="lazy">
-                    <span>One card from your hand, any from the table: make 15</span>
+                <a class="shot" href="images/quince/escoba.webp?v=20261229">
+                    <img src="images/quince/escoba-small.webp?v=20261229" alt="A broom sweeping across the table while the word Escoba lands in big red letters and chalk flies" width="640" height="360" loading="lazy">
+                    <span>Take every card on the table and the whole bar shouts it: &iexcl;Escoba!</span>
                 </a>
-                <a class="shot" href="images/quince/capture.webp">
-                    <img src="images/quince/capture-small.webp" alt="A big capture against The Hairdresser: chickpeas fly from a coaster into a bowl with blue flames" width="640" height="360" loading="lazy">
-                    <span>A big capture sets the chickpeas on fire</span>
+                <a class="shot" href="images/quince/capture.webp?v=20261229">
+                    <img src="images/quince/capture-small.webp?v=20261229" alt="A five-card capture: chickpeas fly from a coaster into a bowl with blue flames, 330 times 68" width="640" height="360" loading="lazy">
+                    <span>Stack the right coasters and your chickpeas burn blue</span>
                 </a>
-                <a class="shot" href="images/quince/programme.webp">
-                    <img src="images/quince/programme-small.webp" alt="Tonight's programme: The Gas Man at nine, The Pensioner at eleven and The Teetotaler, a camel, at midnight" width="640" height="360" loading="lazy">
-                    <span>Every night, three rivals until midnight</span>
+                <a class="shot" href="images/quince/boss.webp?v=20261229">
+                    <img src="images/quince/boss-small.webp?v=20261229" alt="The Glutton, a pig, saying Yum! while a card jumps off the table towards its mouth" width="640" height="360" loading="lazy">
+                    <span>The Glutton eats your cards. No, you can&rsquo;t have them back</span>
                 </a>
-                <a class="shot" href="images/quince/bar.webp">
-                    <img src="images/quince/bar-small.webp" alt="The bar: the barman behind a display of tapas, with a mortgage coaster, a trading card, a proverb and two packs for sale" width="640" height="360" loading="lazy">
-                    <span>Between rounds, spend your winnings at the bar</span>
+                <a class="shot" href="images/quince/bar.webp?v=20261229">
+                    <img src="images/quince/bar-small.webp?v=20261229" alt="A tomato fight coaster being dragged from the bar counter to the table while the barman talks" width="640" height="360" loading="lazy">
+                    <span>Spend your winnings at the bar. The barman has opinions</span>
                 </a>
-                <a class="shot" href="images/quince/pack.webp">
-                    <img src="images/quince/pack-small.webp" alt="An open coaster pack with four to choose from: the last croquette, a Christmas log, the video referee and a flaming punch bowl" width="640" height="360" loading="lazy">
-                    <span>Open a pack, pick your coasters</span>
+                <a class="shot" href="images/quince/programme.webp?v=20261229">
+                    <img src="images/quince/programme-small.webp?v=20261229" alt="Tonight&rsquo;s programme: The Mechanic stamped as skipped, The Lifeguard up next and The Absent-Minded, a goldfish, at midnight" width="640" height="360" loading="lazy">
+                    <span>Three rivals a night. Skip one and pocket a prize</span>
                 </a>
-                <a class="shot" href="images/quince/final.webp">
-                    <img src="images/quince/final-small.webp" alt="The last round of the game, on the night of the village festival, against a rooster with a trophy" width="640" height="360" loading="lazy">
-                    <span>Night 8: the final against The County Champion</span>
+                <a class="shot" href="images/quince/decks.webp?v=20261229">
+                    <img src="images/quince/decks-small.webp?v=20261229" alt="The Coins Deck performing on a flamenco stage, its cards fanned out and gold coins jumping" width="640" height="360" loading="lazy">
+                    <span>Eight decks, each with its own act on the flamenco stage</span>
                 </a>
-                <a class="shot" href="images/quince/album.webp">
-                    <img src="images/quince/album-small.webp" alt="The album of coasters, with a note about the last croquette on the plate, the one nobody dares to take" width="640" height="360" loading="lazy">
-                    <span>The album explains what each thing means in Spain</span>
+                <a class="shot" href="images/quince/final.webp?v=20261229">
+                    <img src="images/quince/final-small.webp?v=20261229" alt="Fireworks and the words Boss beaten! over the table after beating The County Champion, a rooster" width="640" height="360" loading="lazy">
+                    <span>Night 8: beat The County Champion and wake the whole village</span>
                 </a>
-                <a class="shot" href="images/quince/bosses.webp">
-                    <img src="images/quince/bosses-small.webp" alt="The album page with the bosses: fox, camel, dove, deer, pig, raven, sparrow, rat, bull, hare and more" width="640" height="360" loading="lazy">
-                    <span>21 bosses, each with a rule of their own</span>
+                <a class="shot" href="images/quince/table.webp?v=20261229">
+                    <img src="images/quince/table-small.webp?v=20261229" alt="Multiplayer: four players around one table, The Plumber capturing for 260 chickpeas" width="640" height="360" loading="lazy">
+                    <span>Coming in the full game: 2 to 4 players and one table to fight over</span>
                 </a>
-                <a class="shot" href="images/quince/decks.webp">
-                    <img src="images/quince/decks-small.webp" alt="The deck selection screen: the Swords Deck performs on a flamenco stage, a giant sword landing next to the last Play, which scores double" width="640" height="360" loading="lazy">
-                    <span>Eight decks, each with its own act</span>
+                <a class="shot" href="images/quince/bill.webp?v=20261229">
+                    <img src="images/quince/bill-small.webp?v=20261229" alt="The bill after beating The Pensioner, with the word Jackpot! and confetti all over it" width="640" height="360" loading="lazy">
+                    <span>Your lottery ticket has to come up some day. Today, for instance</span>
+                </a>
+                <a class="shot" href="images/quince/album.webp?v=20261229">
+                    <img src="images/quince/album-small.webp?v=20261229" alt="The album of coasters, with a note explaining The Tomato Fight, a real fiesta in Bu&ntilde;ol" width="640" height="360" loading="lazy">
+                    <span>Yes, the tomato fight is real. The album explains everything</span>
+                </a>
+                <a class="shot" href="images/quince/champion.webp?v=20261229">
+                    <img src="images/quince/champion-small.webp?v=20261229" alt="The Champion! screen covered in confetti and fireworks" width="640" height="360" loading="lazy">
+                    <span>Eight nights later, your name is on the chalkboard</span>
+                </a>
+                <a class="shot" href="images/quince/achievements.webp?v=20261229">
+                    <img src="images/quince/achievements-small.webp?v=20261229" alt="The achievements page, with a new one unlocked: This round&rsquo;s on me" width="640" height="360" loading="lazy">
+                    <span>75 achievements to brag about over breakfast</span>
                 </a>
             </div>
         </div>
@@ -133,7 +196,7 @@
                         <li>Pick <strong>one card from your hand</strong> and any cards on the table that add up to 15, then press Capture. The Jack is worth 8, the Knight 9 and the King 10</li>
                         <li>You can also drag a card onto another one to capture it, or onto an empty spot to leave it on the table</li>
                         <li>Take every card on the table and you score an <strong>escoba</strong>, a clean sweep</li>
-                        <li>Beat the target score before you run out of plays, then spend your winnings at the bar on coasters that bend the rules</li>
+                        <li>Beat the target score before you run out of plays, then blow your winnings at the bar on coasters that change the rules</li>
                     </ul>
                     <p>It works with a mouse, a keyboard (arrows, Space and Enter) or a gamepad. The first run offers a short guided round.</p>
                 </div>
@@ -142,20 +205,35 @@
             <article class="game-card reveal">
                 <div class="game-card-header">
                     <div>
-                        <span class="project-num">About the project</span>
-                        <h2 class="project-name">Three nights at the village bar</h2>
+                        <span class="project-num">Demo and full game</span>
+                        <h2 class="project-name">The First Three Nights Are on the House</h2>
                     </div>
                 </div>
                 <div class="game-body">
-                    <p>Each night you face two regulars and a boss with a rule of their own. The demo covers the first three nights of the full game&rsquo;s eight, with 20 coasters and two decks. Everything still behind a padlock is shown in the album.</p>
-                    <ul>
-                        <li>The full game has 100 coasters with their own rules, 21 bosses, 8 decks and 8 challenges</li>
-                        <li>More than 700 lines of bar banter from the barman, the regulars and the bosses</li>
-                        <li>Original pixel art for every card, character and place</li>
-                        <li>A black cat on the title screen that you can stroke, or pick up by the scruff</li>
-                        <li>Seeded runs, automatic saving and an album to complete</li>
-                        <li>Spanish and English, with text size, high contrast and reduced motion options</li>
-                    </ul>
+                    <div class="versus">
+                        <div>
+                            <h3>Free demo</h3>
+                            <ul>
+                                <li>3 nights, with a boss at the end of each one</li>
+                                <li>20 coasters and 2 decks</li>
+                                <li>A guided first round, so you need no idea about Spanish cards</li>
+                                <li>Plays in your browser and saves your progress</li>
+                                <li>One black cat, available for strokes</li>
+                            </ul>
+                        </div>
+                        <div>
+                            <h3>Full game, in the works</h3>
+                            <ul>
+                                <li>8 nights and a final at the village festival, then keep going till closing time</li>
+                                <li>More than 100 coasters, each with a rule of its own</li>
+                                <li>21 bosses, 8 decks and 8 challenges</li>
+                                <li>Online multiplayer for 2 to 4 players</li>
+                                <li>75 achievements and a whole album to complete</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <p>Everything is drawn in original pixel art and written in both Spanish and English, with options for text size, high contrast and reduced motion.</p>
+                    <p><a href="#play" class="btn-primary"><i class="fas fa-play"></i> Play the demo</a></p>
                     <p class="credits-line">Design: Hugo Jimenez Barrasa. Built with Godot Engine.
                     Bar crowd sounds by <a href="https://opengameart.org/content/free-crowd-cheering-sounds" target="_blank" rel="noopener">Gregor Quendel</a> (<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>). Full list in the game&rsquo;s Credits.</p>
                 </div>
