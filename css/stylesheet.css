@@ -727,6 +727,23 @@ img { max-width: 100%; height: auto; display: block; }
 }
 .game-player img, .game-player iframe { width:100%; height:100%; border:0; display:block; object-fit:cover; }
 .game-player:fullscreen { border-radius:0; }
+/* Phones without full screen (iPhone): the game covers the page instead. */
+.game-player.is-wide { position:fixed; inset:0; z-index:9999; aspect-ratio:auto; width:auto; height:auto; border:0; border-radius:0; box-shadow:none; background:#211b1b; }
+.player-close {
+    position:absolute; top:max(10px, env(safe-area-inset-top)); left:max(10px, env(safe-area-inset-left));
+    display:none; place-items:center; width:44px; height:44px; padding:0;
+    color:#f7ecd2; background:rgba(33,27,27,.82); border:2px solid rgba(238,176,53,.75); border-radius:10px; font-size:1.15rem; cursor:pointer;
+}
+.game-player.is-wide .player-close, .game-player:fullscreen .player-close { display:grid; }
+/* When the game leaves no bar for the close button, it makes room for one. */
+@media (orientation:portrait) and (min-aspect-ratio:1/2) {
+    .game-player.is-phone.is-wide iframe, .game-player.is-phone:fullscreen iframe { height:calc(100% - 52px); margin-top:52px; }
+    .is-phone .player-close { top:4px; }
+}
+@media (orientation:landscape) and (max-aspect-ratio:2/1) {
+    .game-player.is-phone.is-wide iframe, .game-player.is-phone:fullscreen iframe { width:calc(100% - 52px); margin-left:52px; }
+    .is-phone .player-close { left:4px; }
+}
 .player-start {
     position:absolute; inset:0; width:100%; cursor:pointer; border:0;
     display:flex; flex-direction:column; align-items:flex-start; justify-content:center; gap:.8rem;

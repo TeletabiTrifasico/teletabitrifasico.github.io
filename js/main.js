@@ -128,6 +128,32 @@
     const full   = document.getElementById('playerFull');
     if (!player || !start) return;
 
+    // On a phone the box in the page is tiny, so the game takes the whole screen.
+    const phone = window.matchMedia('(hover: none) and (pointer: coarse)').matches;
+
+    // Real full screen where the browser allows it, lying down if the phone lets us ask.
+    // iPhones allow neither: there the game covers the page and turns itself sideways.
+    async function widen() {
+        try {
+            await player.requestFullscreen({ navigationUI: 'hide' });
+            if (phone) await screen.orientation.lock('landscape').catch(() => {});
+        } catch {
+            if (phone) cover(true);
+        }
+        const frame = player.querySelector('iframe');
+        if (frame) frame.contentWindow.focus();
+    }
+
+    function cover(on) {
+        player.classList.toggle('is-wide', on);
+        document.documentElement.style.overflow = on ? 'hidden' : '';
+    }
+
+    function shrink() {
+        if (document.fullscreenElement) document.exitFullscreen();
+        cover(false);
+    }
+
     start.addEventListener('click', () => {
         const frame = document.createElement('iframe');
         frame.src   = player.dataset.src;
@@ -135,21 +161,25 @@
         frame.allow = 'autoplay; fullscreen; gamepad';
         frame.addEventListener('load', () => frame.contentWindow.focus());
         player.replaceChildren(frame);
-        if (full && player.requestFullscreen) full.hidden = false;
+        if (full && (phone || player.requestFullscreen)) full.hidden = false;
+        if (phone) {
+            player.classList.add('is-phone');
+            const close = document.createElement('button');
+            close.type = 'button';
+            close.className = 'player-close';
+            close.setAttribute('aria-label', 'Close the game');
+            close.innerHTML = '<i class="fas fa-xmark"></i>';
+            close.addEventListener('click', shrink);
+            player.append(close);
+            widen();
+            return;
+        }
         const nav = document.getElementById('navbar');
         const top = player.getBoundingClientRect().top + window.scrollY - (nav ? nav.offsetHeight : 0) - 12;
         window.scrollTo({ top, behavior: 'smooth' });
     });
 
-    if (full) {
-        full.addEventListener('click', () => {
-            // Whether or not the browser allows it, the keyboard goes back to the game.
-            player.requestFullscreen().catch(() => {}).then(() => {
-                const frame = player.querySelector('iframe');
-                if (frame) frame.contentWindow.focus();
-            });
-        });
-    }
+    if (full) full.addEventListener('click', widen);
 })();
 
 /* ===== SCREENSHOT GALLERY ===== */

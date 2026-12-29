@@ -2,12 +2,13 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, user-scalable=no, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <title>Quince</title>
 <style>
 html, body, #canvas { margin: 0; padding: 0; border: 0; }
-body { background: #211b1b; color: #f7ecd2; overflow: hidden; touch-action: none; }
-#canvas { display: block; }
+html, body { height: 100%; overflow: hidden; overscroll-behavior: none; touch-action: none; }
+body { position: fixed; inset: 0; background: #211b1b; color: #f7ecd2; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; -webkit-tap-highlight-color: transparent; }
+#canvas { display: block; position: absolute; transform-origin: 0 0; touch-action: none; }
 #canvas:focus { outline: none; }
 #status {
 	position: absolute; inset: 0;
@@ -19,7 +20,72 @@ body { background: #211b1b; color: #f7ecd2; overflow: hidden; touch-action: none
 #bar { width: min(56vw, 520px); height: 22px; border: 4px solid #211b1b; background: #7d1f18; box-shadow: 0 6px 0 rgba(0, 0, 0, .3); }
 #fill { width: 0; height: 100%; background: #eeb035; }
 #text { min-height: 3em; padding: 0 1.5rem; text-shadow: 0 2px 0 rgba(0, 0, 0, .45); }
+/* Con el móvil de pie: el aviso de girarlo, en la franja que deja libre el juego. */
+#turn {
+	position: absolute; left: 0; right: 0; bottom: 14px; z-index: 5; pointer-events: none;
+	display: flex; justify-content: center; align-items: center; gap: 14px;
+	font: 700 16px/1.2 ui-monospace, Consolas, monospace; transition: opacity .6s;
+}
+#turn[hidden] { display: none; }
+#turn.gone { opacity: 0; }
+#turn span { padding: 6px 12px; background: #211b1b; border: 3px solid #eeb035; }
+#turn i { width: 20px; height: 34px; border: 3px solid #eeb035; background: #211b1b; border-radius: 5px; animation: turn 2.4s ease-in-out infinite; }
+@keyframes turn { 0%, 25% { transform: none; } 60%, 90% { transform: rotate(-90deg); } 100% { transform: none; } }
 </style>
+<script>
+// El juego tiene siempre la misma forma, 16:9, en cualquier pantalla: se hace lo más
+// grande que quepa y lo que sobre son franjas. En un móvil de pie se pone tumbado, para
+// que ocupe la pantalla entera aunque el teléfono tenga bloqueado el giro.
+// tools/web/exportar.py enchufa esto al programa de Godot, que lo pregunta a cada fotograma.
+window.quince = {
+	touch: matchMedia('(hover: none) and (pointer: coarse)').matches,
+	turned: false,
+	ratio: 1,
+	_was: '',
+	// El tamaño del juego en la página. De paso, lo coloca.
+	fit: function (canvas) {
+		const W = window.innerWidth;
+		const H = window.innerHeight;
+		const turned = this.touch && H > W;
+		const long = turned ? H : W;
+		const short = turned ? W : H;
+		const w = Math.max(16, Math.round(Math.min(long, short * 16 / 9)));
+		const h = Math.max(9, Math.round(Math.min(short, long * 9 / 16)));
+		const dots = window.devicePixelRatio || 1;
+		// En los móviles no hacen falta más puntos que los del dibujo: así va más suelto.
+		this.ratio = this.touch ? Math.min(dots, Math.max(1, 1920 / w)) : dots;
+		// Se mira también el sitio, porque Godot lo devuelve a la esquina al arrancar.
+		const left = Math.floor((W - (turned ? h : w)) / 2) + 'px';
+		const top = Math.floor((H - (turned ? w : h)) / 2) + 'px';
+		const now = [W, H, w, h, turned].join();
+		if (now !== this._was || canvas.style.left !== left || canvas.style.top !== top) {
+			this._was = now;
+			this.turned = turned;
+			canvas.style.left = left;
+			canvas.style.top = top;
+			canvas.style.transform = turned ? 'translate(' + h + 'px, 0) rotate(90deg)' : 'none';
+			const turn = document.getElementById('turn');
+			if (turn) {
+				turn.hidden = !turned;
+				turn.style.bottom = Math.max(12, Math.floor((H - w) / 4 - 20)) + 'px';
+			}
+		}
+		return [w, h];
+	},
+	// De un punto de la página a uno del juego.
+	point: function (evt, rect, canvas) {
+		return this.turned
+			? [(evt.clientY - rect.y) * canvas.width / rect.height, (rect.x + rect.width - evt.clientX) * canvas.height / rect.width]
+			: [(evt.clientX - rect.x) * canvas.width / rect.width, (evt.clientY - rect.y) * canvas.height / rect.height];
+	},
+};
+// A pantalla completa en un móvil, tumbado: Android deja pedirlo; el iPhone no, y para eso se gira solo.
+document.addEventListener('fullscreenchange', function () {
+	if (window.quince.touch && document.fullscreenElement && screen.orientation && screen.orientation.lock) {
+		screen.orientation.lock('landscape').catch(function () {});
+	}
+});
+</script>
 <link id="-gd-engine-icon" rel="icon" type="image/png" href="index.icon.png" />
 <link rel="apple-touch-icon" href="index.apple-touch-icon.png"/>
 
@@ -31,20 +97,24 @@ body { background: #211b1b; color: #f7ecd2; overflow: hidden; touch-action: none
 	<div id="bar"><div id="fill"></div></div>
 	<div id="text" role="status"></div>
 </div>
+<div id="turn" hidden><i></i><span></span></div>
 <noscript>JavaScript is required to play.</noscript>
 <script src="index.js"></script>
 <script>
 (function () {
 	const es = /^(es|ca|gl|eu)\b/i.test(navigator.language || '');
 	const T = es
-		? { load: 'Abriendo el bar…', start: 'Repartiendo cartas…', fail: 'No se ha podido abrir el juego.', missing: 'A tu navegador le falta algo que el juego necesita: ' }
-		: { load: 'Opening the bar…', start: 'Dealing the cards…', fail: 'The game could not start.', missing: 'Your browser is missing something the game needs: ' };
-	const config = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":16518024,"index.wasm":32012415},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
+		? { load: 'Abriendo el bar…', start: 'Repartiendo cartas…', turn: 'Gira el móvil', fail: 'No se ha podido abrir el juego.', missing: 'A tu navegador le falta algo que el juego necesita: ' }
+		: { load: 'Opening the bar…', start: 'Dealing the cards…', turn: 'Turn your phone', fail: 'The game could not start.', missing: 'Your browser is missing something the game needs: ' };
+	const config = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":16531236,"index.wasm":32012415},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
 	// Un poco más de margen de sonido: sin él, la música se entrecorta en equipos lentos.
 	config.args = (config.args || []).concat(['--audio-output-latency', '120']);
 	const status = document.getElementById('status');
 	const fill = document.getElementById('fill');
 	const text = document.getElementById('text');
+	const turn = document.getElementById('turn');
+	turn.lastElementChild.textContent = T.turn;
+	window.quince.fit(document.getElementById('canvas'));
 	const fail = function (why) {
 		console.error(why);
 		text.textContent = T.fail + ' ' + (why && why.message ? why.message : String(why || ''));
@@ -81,6 +151,7 @@ body { background: #211b1b; color: #f7ecd2; overflow: hidden; touch-action: none
 		window.addEventListener('focus', focus);
 		window.addEventListener('pointerdown', focus);
 		focus();
+		setTimeout(function () { turn.classList.add('gone'); }, 7000);
 	}, fail);
 }());
 </script>
