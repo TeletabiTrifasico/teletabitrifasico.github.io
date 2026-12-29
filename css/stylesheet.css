@@ -51,7 +51,6 @@ img { max-width: 100%; height: auto; display: block; }
 ::-webkit-scrollbar-track { background: var(--cream-d); }
 ::-webkit-scrollbar-thumb { background: var(--rust); border-radius: 3px; }
 
-/* Keyboard focus */
 :focus-visible { outline:3px solid var(--rust-l); outline-offset:3px; border-radius:4px; }
 
 /* ===== LAYOUT ===== */
@@ -91,7 +90,6 @@ img { max-width: 100%; height: auto; display: block; }
 .reveal-r      { opacity:0; transform:translateX(28px); transition:opacity .65s ease,transform .65s ease; }
 .reveal-r.visible{ opacity:1; transform:none; }
 
-/* Without JavaScript nothing stays hidden */
 @media (scripting: none) { .reveal, .reveal-l, .reveal-r { opacity:1; transform:none; } }
 
 .d1{transition-delay:.07s} .d2{transition-delay:.14s}
@@ -377,7 +375,6 @@ img { max-width: 100%; height: auto; display: block; }
 .text-card p { color:var(--stone); font-size:1.02rem; line-height:1.85; margin-bottom:1.2rem; }
 .text-card p:last-child { margin-bottom:0; }
 
-/* ===== INTERNSHIP ===== */
 .journey-grid { display:grid; grid-template-columns:1fr 340px; gap:1.4rem; align-items:start; }
 .job-card {
     background:var(--card); border:1px solid var(--border); border-radius:var(--r);
@@ -708,7 +705,6 @@ img { max-width: 100%; height: auto; display: block; }
     color:#7080b8; font-size:.65rem; top:.25rem;
 }
 
-/* ===== PLAYABLE GAMES ===== */
 .games-section-top { padding-bottom:0; }
 .feature-card { display:grid; grid-template-columns:1.25fr 1fr; gap:2.2rem; align-items:center; padding:1.6rem; }
 .feature-img { display:block; border-radius:var(--r-sm); overflow:hidden; }
@@ -727,7 +723,6 @@ img { max-width: 100%; height: auto; display: block; }
 }
 .game-player img, .game-player iframe { width:100%; height:100%; border:0; display:block; object-fit:cover; }
 .game-player:fullscreen { border-radius:0; }
-/* Phones without full screen (iPhone): the game covers the page instead. */
 .game-player.is-wide { position:fixed; inset:0; z-index:9999; aspect-ratio:auto; width:auto; height:auto; border:0; border-radius:0; box-shadow:none; background:#211b1b; }
 .player-close {
     position:absolute; top:max(10px, env(safe-area-inset-top)); left:max(10px, env(safe-area-inset-left));
@@ -735,7 +730,6 @@ img { max-width: 100%; height: auto; display: block; }
     color:#f7ecd2; background:rgba(33,27,27,.82); border:2px solid rgba(238,176,53,.75); border-radius:10px; font-size:1.15rem; cursor:pointer;
 }
 .game-player.is-wide .player-close, .game-player:fullscreen .player-close { display:grid; }
-/* When the game leaves no bar for the close button, it makes room for one. */
 @media (orientation:portrait) and (min-aspect-ratio:1/2) {
     .game-player.is-phone.is-wide iframe, .game-player.is-phone:fullscreen iframe { height:calc(100% - 52px); margin-top:52px; }
     .is-phone .player-close { top:4px; }
@@ -760,6 +754,15 @@ img { max-width: 100%; height: auto; display: block; }
 .player-actions { display:flex; gap:.6rem; flex-wrap:wrap; }
 .player-actions .game-gh { cursor:pointer; font-family:inherit; line-height:1.7; }
 .player-actions [hidden] { display:none; }
+.trailer { position:relative; aspect-ratio:16 / 9; overflow:hidden; background:#211b1b; border-radius:var(--r); box-shadow:var(--shadow); }
+.trailer video { width:100%; height:100%; display:block; object-fit:cover; }
+.trailer video:fullscreen { object-fit:contain; }
+.trailer-start { position:absolute; inset:0; width:100%; border:0; cursor:pointer; background:none; display:flex; align-items:flex-end; justify-content:center; padding-bottom:3.5%; }
+.trailer-start[hidden] { display:none; }
+.trailer-start .btn-primary { font-size:1.05rem; padding:.9rem 2rem; box-shadow:0 10px 30px rgba(33,27,27,.45); }
+.trailer-start:hover .btn-primary { background:var(--rust-l); transform:translateY(-2px); }
+.trailer-start:focus-visible { outline:3px solid var(--rust-l); outline-offset:-3px; }
+@media (max-width:600px) { .trailer-start .btn-primary { width:auto; font-size:.86rem; padding:.55rem 1.1rem; } }
 .pitch-lead { max-width:46rem; margin-top:.7rem; color:var(--stone); font-size:1rem; line-height:1.75; }
 .pitch-stats { display:flex; flex-wrap:wrap; justify-content:space-between; gap:1.4rem 2rem; padding:1.5rem 0; margin-bottom:2rem; border-block:1px solid var(--border); }
 .pitch-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:1.1rem; }
@@ -781,7 +784,6 @@ img { max-width: 100%; height: auto; display: block; }
 .shot:hover img { transform:translateY(-3px); box-shadow:var(--shadow); }
 .shot:hover span { color:var(--rust); }
 
-/* Screenshots at full size */
 .lightbox {
     width:100vw; height:100vh; height:100dvh; max-width:none; max-height:none;
     border:0; padding:0; background:rgba(20,10,4,.975); color:var(--cream); overflow:hidden;
@@ -869,7 +871,6 @@ footer p { font-size:.82rem; color:rgba(246,237,227,.72); }
 }
 .footer-links a:hover { color:#f08a55; }
 
-/* ===== PAGE NOT FOUND ===== */
 .lost { min-height:calc(100vh - 6.5rem); display:flex; align-items:center; padding:calc(var(--nav-h) + 3rem) 0 4rem; }
 .lost .page-sub { margin-bottom:2rem; }
 

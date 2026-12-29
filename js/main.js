@@ -120,19 +120,14 @@
     });
 })();
 
-/* ===== GAME PLAYER ===== */
-// The game is only downloaded when the visitor presses Play.
 (function initGamePlayer() {
     const player = document.getElementById('gamePlayer');
     const start  = document.getElementById('playerStart');
     const full   = document.getElementById('playerFull');
     if (!player || !start) return;
 
-    // On a phone the box in the page is tiny, so the game takes the whole screen.
     const phone = window.matchMedia('(hover: none) and (pointer: coarse)').matches;
 
-    // Real full screen where the browser allows it, lying down if the phone lets us ask.
-    // iPhones allow neither: there the game covers the page and turns itself sideways.
     async function widen() {
         try {
             await player.requestFullscreen({ navigationUI: 'hide' });
@@ -182,8 +177,6 @@
     if (full) full.addEventListener('click', widen);
 })();
 
-/* ===== SCREENSHOT GALLERY ===== */
-// Each thumbnail links to its big image; here it opens on the page instead.
 (function initGallery() {
     const shots = [...document.querySelectorAll('[data-gallery] a')];
     if (!shots.length || !window.HTMLDialogElement) return;
@@ -212,11 +205,11 @@
         img.alt             = thumb.alt;
         caption.textContent = shots[current].textContent.trim();
         counter.textContent = `${current + 1} / ${shots.length}`;
-        new Image().src     = shots[(current + 1) % shots.length].href; // have the next one ready
+        new Image().src     = shots[(current + 1) % shots.length].href;
     }
 
     shots.forEach((a, i) => a.addEventListener('click', (e) => {
-        if (e.ctrlKey || e.metaKey || e.shiftKey) return; // open in a new tab as usual
+        if (e.ctrlKey || e.metaKey || e.shiftKey) return;
         e.preventDefault();
         show(i);
         box.showModal();
@@ -236,7 +229,6 @@
     box.querySelector('.lightbox-close').addEventListener('click', () => box.close());
     box.querySelector('.lightbox-stage').addEventListener('click', (e) => { if (e.target !== img) box.close(); });
 
-    // Swipe on touch screens
     box.addEventListener('touchstart', (e) => { startX = e.touches.length === 1 ? e.touches[0].clientX : null; }, { passive: true });
     box.addEventListener('touchend', (e) => {
         if (startX === null) return;
@@ -246,5 +238,24 @@
     });
 })();
 
-/* ===== YEAR IN THE FOOTER ===== */
 document.querySelectorAll('[data-year]').forEach((el) => { el.textContent = new Date().getFullYear(); });
+
+(function initTrailer() {
+    const video = document.getElementById('trailerVideo');
+    const start = document.getElementById('trailerStart');
+    if (!video || !start) return;
+
+    video.controls = false;
+    start.hidden = false;
+
+    start.addEventListener('click', () => {
+        start.hidden = true;
+        video.controls = true;
+        video.play().catch(() => {});
+        video.focus({ preventScroll: true });
+    });
+    video.addEventListener('ended', () => {
+        if (document.fullscreenElement === video) document.exitFullscreen();
+    });
+    document.getElementById('playerStart')?.addEventListener('click', () => video.pause());
+})();
